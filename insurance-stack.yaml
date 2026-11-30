@@ -112,6 +112,14 @@ Resources:
             Action: sts:AssumeRole
       ManagedPolicyArns:
         - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+      Policies:
+        - PolicyName: ReadFrontendSecret
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: arn:aws:secretsmanager:us-east-2:918106143936:secret:frontend-gpb7Ht
 
   TaskRole:
     Type: AWS::IAM::Role
@@ -147,6 +155,9 @@ Resources:
         - Name: insurance-worker
           Image: !Ref ContainerImage
           Essential: true
+          Secrets:
+            - Name: frontend
+              ValueFrom: arn:aws:secretsmanager:us-east-2:918106143936:secret:frontend-gpb7Ht
           LogConfiguration:
             LogDriver: awslogs
             Options:

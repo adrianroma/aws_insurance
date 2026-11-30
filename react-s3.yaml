@@ -1,0 +1,7 @@
+template-file-path: react-s3-pipeline.yaml
+
+parameters:
+  ConnectionArn: arn:aws:codeconnections:us-east-2:918106143936:connection/759081c4-9eec-4276-b9b7-f5985e14738c
+  RepositoryId: adrianroma/react-s3
+  BranchName: main
+  BuildOutputDir: build
